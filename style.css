@@ -88,11 +88,19 @@ body * {
    left: 0;
    z-index: 1;
    transform: translateY(-50%);
+
+   animation: slide-back 0.4s;
 }
 
 .light #switch button {
-   right: 0;
-   left: initial;
+   animation: slide-in 0.4s forwards;
+   /* forwards mantem a propriedade do final definida, não faz a animação voltar a zero */
+}
+
+#switch button:hover {
+   backdrop-filter: blur(4px);
+   outline: 8px solid var(--highlight-color);
+   transition: outline 0.5s;
 }
 
 #switch span {
@@ -193,5 +201,25 @@ footer {
 
    .light {
       --bg-url: url(./assets/bg-desktop-light.jpg);
+   }
+}
+
+/* animacao */
+
+@keyframes slide-in {
+   from {
+      left: 0;
+   }
+   to {
+      left: 50%;
+   }
+}
+
+@keyframes slide-back {
+   from {
+      left: 50%;
+   }
+   to {
+      left: 0;
    }
 }
