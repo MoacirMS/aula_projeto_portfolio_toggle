@@ -1,9 +1,27 @@
+/*
+   Este bloco prepara todos os elementos da página para usar as mesmas regras
+   básicas. O asterisco "*" funciona como "todos".
+   margin cria espaço fora do elemento.
+   padding cria espaço dentro do elemento.
+   box-sizing permite que largura e altura incluam a borda e o padding.
+*/
 * {
    margin: 0;
    padding: 0;
    box-sizing: border-box;
 }
 
+/*
+   :root representa o elemento principal da página, a tag <html>.
+   Aqui criamos variáveis reutilizáveis para o tema escuro.
+   --text-color guarda a cor do texto.
+   --bg-url guarda o endereço da imagem de fundo.
+   --stroke-color guarda a cor das bordas.
+   --surface-color guarda uma cor quase transparente para caixas e botões.
+   --surface-color-hover guarda a cor usada ao passar o mouse por cima.
+   --highlight-color guarda a cor usada para iluminar elementos ao passar o mouse.
+   --switch-bg-url guarda o endereço da imagem exibida dentro do botão.
+*/
 :root {
    --text-color: white;
    --bg-url: url(./assets/bg-mobile.jpg);
@@ -14,6 +32,11 @@
    --switch-bg-url: url(./assets/moon-stars.svg);
 }
 
+/*
+   A classe ".light" é adicionada à tag <html> pelo JavaScript.
+   Como este bloco aparece depois de :root, suas variáveis substituem as
+   variáveis do tema escuro enquanto o modo claro estiver ativo.
+*/
 .light {
    --text-color: black;
    --bg-url: url(./assets/bg-mobile-light.jpg);
@@ -24,22 +47,36 @@
    --switch-bg-url: url(./assets/sun.svg);
 }
 
+/*
+   body é a área visível da página.
+   var(--bg-url) pega o endereço da imagem definido nas variáveis.
+   no-repeat impede que a imagem fique repetida várias vezes.
+   top center posiciona o fundo no topo e no centro.
+   cover faz a imagem cobrir toda a tela sem deformar.
+   height: 100vh ocupa 100% da altura visível da tela.
+*/
 body {
-   /* background-image: url(./assets/bg-mobile.jpg);
-    background-repeat: no-repeat;
-    background-position: top center;
-    background-size: cover; */
-
-   /* background: color image repeat position/size */
    background: var(--bg-url) no-repeat top center/cover;
    height: 100vh;
 }
 
+/*
+   body * seleciona todos os elementos que estão dentro do body.
+   A primeira linha escolhe a fonte Inter.
+   A segunda usa a variável --text-color para aplicar a cor do texto.
+*/
 body * {
    font-family: "Inter", sans-serif;
    color: var(--text-color);
 }
 
+/*
+   #container usa o id de uma caixa principal do HTML.
+   width: 100% tenta ocupar toda a largura disponível.
+   max-width impede que essa caixa fique maior que 588 pixels.
+   margin posiciona a caixa com 56 pixels acima e centraliza nas laterais.
+   padding cria 24 pixels de espaço vazio à esquerda e à direita.
+*/
 #container {
    width: 100%;
    max-width: 588px;
@@ -47,62 +84,109 @@ body * {
    padding: 0 24px;
 }
 
-/* profile */
+/*
+   #profile seleciona apenas o bloco que contém a foto e o nome.
+   text-align centraliza o conteúdo do bloco.
+   padding cria espaço vazio ao redor do conteúdo.
+*/
 #profile {
    text-align: center;
    padding: 24px;
 }
 
-/* 
-    -display block = faz a caixa ocupar toda a largura 
-    -os elementos IMG são inline, e INLINE não consigo aplicar MARGIN AUTO
-    --DEFINIR PELO ELEMENTO PAI
+/*
+   #profile img seleciona somente a imagem dentro de #profile.
+   width define o tamanho horizontal da imagem em 112 pixels.
 */
 #profile img {
    width: 112px;
 }
 
+/*
+   #profile p seleciona o parágrafo dentro de #profile.
+   font-weight deixa o texto com aparência mais forte.
+   line-height define a altura de cada linha de texto.
+*/
 #profile p {
    font-weight: 500;
    line-height: 24px;
 }
 
-/* Switch */
-
+/*
+   #switch seleciona a área que contém o botão e seu fundo.
+   position: relative permite que elementos internos sejam posicionados
+   dentro desta área.
+   width define a largura do seletor.
+   margin centraliza o seletor e cria pequenas separações externas.
+*/
 #switch {
    position: relative;
    width: 64px;
-
    margin: 4px auto;
 }
 
+/*
+   #switch button estiliza o círculo móvel.
+   width e height fazem o botão ter 32 pixels por 32 pixels.
+   background usa branco como base e coloca o ícone no centro.
+   no-repeat impede que o ícone da Lua ou do Sol se repita.
+   border: 0 remove a borda padrão do navegador.
+   border-radius: 50% transforma o elemento em círculo.
+   position: absolute tira o botão do fluxo normal e permite colocá-lo
+   exatamente dentro do seletor.
+   top: 50% posiciona o centro vertical no meio da área.
+   left: 0 começa o botão no lado esquerdo.
+   z-index coloca o botão acima do fundo.
+   transform: translateY(-50%) sobe metade da altura do botão para
+   centralizá-lo perfeitamente na vertical.
+*/
 #switch button {
    width: 32px;
    height: 32px;
    background: white var(--switch-bg-url) no-repeat center;
    border: 0;
    border-radius: 50%;
-
    position: absolute;
    top: 50%;
    left: 0;
    z-index: 1;
    transform: translateY(-50%);
 
+   /* Inicia a animação que leva o botão de volta para o lado esquerdo. */
    animation: slide-back 0.4s;
 }
 
+/*
+   Quando existe a combinação ".light #switch button", ou seja, no modo claro,
+   o botão usa a animação slide-in.
+   forwards mantém o botão na posição final após a animação terminar.
+*/
 .light #switch button {
    animation: slide-in 0.4s forwards;
-   /* forwards mantem a propriedade do final definida, não faz a animação voltar a zero */
 }
 
+/*
+   :hover funciona enquanto o usuário passa o mouse sobre o botão.
+   backdrop-filter desfoca o fundo em navegadores compatíveis.
+   outline cria um contorno externo transparente ao redor do círculo.
+   transition faz a mudança do contorno acontecer suavemente em 0.5 segundos.
+*/
 #switch button:hover {
    backdrop-filter: blur(4px);
    outline: 8px solid var(--highlight-color);
    transition: outline 0.5s;
 }
 
+/*
+   #switch span cria o fundo comprido do seletor.
+   display: block faz o span se comportar como uma caixa.
+   width e height definem o tamanho do fundo.
+   background usa a cor transparente das superfícies.
+   border cria uma linha ao redor do fundo.
+   backdrop-filter aplica efeito de vidro em navegadores compatíveis.
+   -webkit-backdrop-filter oferece compatibilidade com outros navegadores.
+   border-radius deixa as pontas totalmente arredondadas.
+*/
 #switch span {
    display: block;
    width: 64px;
@@ -114,57 +198,68 @@ body * {
    border-radius: 9999px;
 }
 
-/* LINKS DA LISTA */
+/*
+   ul é a lista que contém os links.
+   list-style: none remove as bolas ou números que aparecem normalmente.
+   display: flex ativa o modelo de organização em caixas flexíveis.
+   flex-direction: column coloca os itens um embaixo do outro.
+   gap cria 16 pixels de espaço entre cada item.
+   padding cria espaço acima e abaixo de toda a lista.
+*/
 ul {
    list-style: none;
-
-   /* o display flex é em linha já, e encaixa tudo flexivel na linha */
    display: flex;
-   /* agora joga tudo um embaixo do outro */
    flex-direction: column;
-
-   /* COLOCAR ESPAÇOS ENTRE AS LINHAS */
    gap: 16px;
-
    padding: 24px 0;
 }
 
+/*
+   ul li a seleciona os links dentro dos itens da lista.
+   display: flex permite alinhar e centralizar o texto.
+   align-items centraliza o conteúdo na direção vertical.
+   justify-content centraliza o conteúdo na direção horizontal.
+   padding cria espaço interno ao redor do texto.
+   background usa uma cor transparente.
+   border cria a borda ao redor da caixa.
+   border-radius arredonda os cantos.
+   backdrop-filter cria o efeito de vidro em parte transparente.
+   text-decoration: none remove o sublinhado dos links.
+   font-weight deixa o texto um pouco mais forte.
+   transition faz a mudança de fundo durar meio segundo.
+*/
 ul li a {
    display: flex;
-
-   /* alinhar textos no meio, na vertical */
    align-items: center;
-
-   /* alinhas no meio, na horizontal */
    justify-content: center;
-
    padding: 16px 24px;
-
    background: var(--surface-color);
    border: 1px solid var(--stroke-color);
-   /* adiciona borda arredondada */
    border-radius: 8px;
-
-   /* embaçar a borda - adiciona os dois tipos, debaixo é compatibilidade de outros browser */
    backdrop-filter: blur(4px);
    -webkit-backdrop-filter: blur(4px);
-
-   /* remover linha abaixo do texto */
    text-decoration: none;
    font-weight: 500;
-
-   /* trata uma transição suave, para o "hover = pseudo-selector" */
    transition: background 0.5s;
 }
 
-/* pseudo-selector (passando o mouse em cima) */
+/*
+   :hover muda o visual dos links enquanto o mouse está sobre eles.
+   A caixa fica mais escura ou mais clara conforme o tema.
+   A borda fica mais grossa e usa a cor principal do texto.
+*/
 ul li a:hover {
-   /* ao passar o mouse fica cinza dentro e destaca branco na borda */
    background: var(--surface-color-hover);
    border: 1.5px solid var(--text-color);
 }
 
-/* social links */
+/*
+   #social-links organiza os ícones das redes sociais.
+   display: flex coloca os links lado a lado.
+   justify-content centraliza todos os ícones.
+   padding cria espaço acima e abaixo.
+   font-size aumenta o tamanho dos ícones.
+*/
 #social-links {
    display: flex;
    justify-content: center;
@@ -172,6 +267,14 @@ ul li a:hover {
    font-size: 24px;
 }
 
+/*
+   #social-links a transforma cada ícone em uma área circular clicável.
+   align-items centraliza o ícone na vertical.
+   justify-content centraliza o ícone na horizontal.
+   padding aumenta a área que pode ser clicada.
+   transition permite suavizar o fundo.
+   border-radius transforma a área em círculo.
+*/
 #social-links a {
    display: flex;
    align-items: center;
@@ -182,18 +285,31 @@ ul li a:hover {
    border-radius: 50%;
 }
 
+/*
+   Ao passar o mouse sobre um ícone social, o fundo recebe a cor de destaque.
+*/
 #social-links a:hover {
    background: var(--highlight-color);
 }
 
+/*
+   footer estiliza o texto final da página.
+   padding cria espaço interno.
+   text-align centraliza o texto.
+   font-size deixa o texto menor que o texto principal.
+*/
 footer {
    padding: 24px 0;
    text-align: center;
    font-size: 14px;
 }
 
-/* media queries */
-
+/*
+   @media funciona como uma pergunta ao navegador:
+   "a largura da tela é maior ou igual a 700 pixels?"
+   Se a resposta for sim, o CSS dentro deste bloco é aplicado.
+   Aqui são trocadas as imagens de fundo móveis por imagens próprias para desktop.
+*/
 @media (min-width: 700px) {
    :root {
       --bg-url: url(./assets/bg-desktop.jpg);
@@ -204,8 +320,11 @@ footer {
    }
 }
 
-/* animacao */
-
+/*
+   @keyframes slide-in cria uma animação com o nome slide-in.
+   from significa o início: o botão fica no lado esquerdo.
+   to significa o final: o botão chega a 50% da área, no lado direito.
+*/
 @keyframes slide-in {
    from {
       left: 0;
@@ -215,6 +334,10 @@ footer {
    }
 }
 
+/*
+   @keyframes slide-back cria uma segunda animação.
+   Ela começa no lado direito e termina no lado esquerdo.
+*/
 @keyframes slide-back {
    from {
       left: 50%;

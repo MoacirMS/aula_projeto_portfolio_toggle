@@ -1,21 +1,33 @@
+<!-- Define a versão do HTML usada pelo navegador. -->
 <!doctype html>
+<!-- Atributo lang informa o idioma da página para leitores de tela e mecanismos de busca. -->
 <html lang="pt-br" class="light">
+   <!-- Cabeçalho: informações e recursos que não aparecem diretamente no conteúdo da página. -->
    <head>
+      <!-- Preconexões aceleram o carregamento dos arquivos da fonte no Google Fonts. -->
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <!-- Importa a família de fontes Inter. -->
       <link
          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
          rel="stylesheet"
       />
 
+      <!-- Define a codificação usada para interpretar caracteres especiais. -->
       <meta charset="UTF-8" />
+      <!-- Ajusta a largura da página em dispositivos móveis. -->
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <!-- Texto exibido na aba do navegador. -->
       <title>DevLinks</title>
+      <!-- Conecta este arquivo HTML ao arquivo de estilos CSS. -->
       <link rel="stylesheet" href="./style.css" />
    </head>
 
+   <!-- Corpo: tudo que aparece visualmente na página fica dentro dessa área. -->
    <body>
+      <!-- Container principal que centraliza e limita a largura do conteúdo. -->
       <div id="container">
+         <!-- Área de perfil com imagem e nome de usuário. -->
          <div id="profile">
             <img
                src="./assets/avatar-dark.png"
@@ -24,13 +36,16 @@
             <p>@Itachi_de_Juliet</p>
          </div>
 
+         <!-- Seletor de tema; ao ser clicado, chama a função toggleMode() do JavaScript. -->
          <div id="switch" onclick="toggleMode()">
             <button></button>
             <span></span>
          </div>
 
+         <!-- Lista de links principais do projeto. -->
          <ul>
             <li>
+               <!-- href="#" mantém o link como elemento sem direcionar para outra página. -->
                <a href="#">Inscrever-se no NLW</a>
             </li>
             <li>
@@ -40,13 +55,16 @@
                <a href="#">Ver meu portfólio</a>
             </li>
             <li>
+               <!-- target="_blank" abre o link em uma nova aba do navegador. -->
                <a href="https://picsum.photos/430/850" target="_blank"
                   >Conheça o Explorer</a
                >
             </li>
          </ul>
+         <!-- Área com os ícones das redes sociais. -->
          <div id="social-links">
             <a href="https://picsum.photos/430/850" target="_blank">
+               <!-- Componente personalizado usado pelo Ionicons para mostrar o ícone do GitHub. -->
                <ion-icon name="logo-github"></ion-icon>
             </a>
             <a href="https://picsum.photos/430/850" target="_blank">
@@ -62,21 +80,25 @@
             </a>
          </div>
 
+         <!-- Rodapé com atribuição ao conteúdo ou curso utilizado no projeto. -->
          <footer>
             Projeto originado de
             <a href="https://rocketsear.com.br/">Rocketseat.</a>
          </footer>
       </div>
 
+      <!-- Carrega a versão moderna dos ícones Ionicons como módulo JavaScript. -->
       <script
          type="module"
          src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"
       ></script>
+      <!-- Fallback para navegadores que não suportam módulos JavaScript. -->
       <script
          nomodule
          src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"
       ></script>
 
+      <!-- Carrega o JavaScript responsável pelo funcionamento do seletor de tema. -->
       <script src="./script.js"></script>
    </body>
 </html>
