@@ -9,6 +9,7 @@ Evento exclusivo e gratuito, promovido pela Rocketseat para ensino de tecnologia
   <a href="#-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#-projeto">Projeto</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#-layout">Layout</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+  <a href="GUIA_DE_ESTUDOS.md">Guia de estudos</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
   <a href="#memo-licença">Licença</a>
 </p>
 
@@ -30,6 +31,12 @@ Esse projeto foi desenvolvido com as seguintes tecnologias:
 ## 💻 Projeto
 
 O projeto trata-se de um portfolio com toggle light/dark mode, onde mudei algumas coisas no andamento da aula.
+
+## 📚 Guia de estudos
+
+Consulte o [guia detalhado de HTML, CSS e JavaScript](GUIA_DE_ESTUDOS.md) para
+revisar os conceitos usados neste projeto e ver um roteiro para reaproveitá-los
+em outros projetos de estudo.
 
 ## 🔖 Layout
 
